@@ -1,3 +1,6 @@
+# Temp folder to be ignored
+temp/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
