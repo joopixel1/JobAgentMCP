@@ -72,3 +72,25 @@ format: install
 
 test: install
 	@pytest
+
+
+
+
+
+# ===========================================
+# DB Commands
+# ===========================================
+
+.PHONY: db-shell
+
+db-shell:
+	@DB_PATH=$$(python -c "from jobagentmcp.util.config import bootstrap_app_config; print(bootstrap_app_config().db_path)") && \
+	if [ ! -f "$$DB_PATH" ]; then \
+		echo "❌ Database does not exist: $$DB_PATH"; \
+		echo "Run your app first to initialize it."; \
+		exit 1; \
+	fi && \
+	echo "" && \
+	echo "SQLite DB: $$DB_PATH" && \
+	echo "----------------------------------" && \
+	sqlite3 "$$DB_PATH" -cmd ".headers on" -cmd ".mode column"

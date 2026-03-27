@@ -25,8 +25,7 @@ def get_dependencies(ctx: typer.Context) -> AppDependency:
 def bootstrap_dependencies() -> AppDependency:
     app_config = bootstrap_app_config()
 
-    db_path = app_config.data_dir / "jobagent.db"
-    db = SQLiteConnectionManager(db_path)
+    db = SQLiteConnectionManager(app_config.db_path)
     init_schema(db)
 
     job_repo = JobSQLiteRepository(db)

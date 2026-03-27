@@ -29,11 +29,14 @@ class SQLiteConnectionManager:
     """
 
     def __init__(self, db_path: str | Path) -> None:
-        self.db_path = str(db_path)
-        self.logger = logging.getLogger(__name__)
         self._local = _ThreadLocal()
-
+        self.logger = logging.getLogger(__name__)
+        self.db_path = str(db_path)
         Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
+
+    def get_db_path(self) -> str:
+        """Return the database file path."""
+        return self.db_path
 
     def get_connection(self) -> sqlite3.Connection:
         """
