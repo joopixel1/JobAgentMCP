@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Always run from repo root
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+echo "[pre-commit] Running linter on staged files..."
+make lint
+
+echo "[pre-commit] Running formatter on staged files..."
+make format
+
+# Re-stage files that Prettier may have modified
+git add -u
+
+echo "[pre-commit] All checks passed"

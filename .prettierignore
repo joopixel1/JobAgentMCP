@@ -1,0 +1,35 @@
+# virtual environments
+.venv/
+
+# Python caches and tooling artifacts
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.nox/
+.tox/
+
+# Build and distribution outputs
+build/
+dist/
+*.egg-info/
+
+# Coverage and reports
+coverage/
+.coverage
+.coverage.*
+htmlcov/
+
+# Editor and VCS metadata
+.git/
+.idea/
+.vscode/
+
+# Lock files generated for Python tooling
+poetry.lock
+Pipfile.lock
+
+# Logs and local environment files
+*.log
+.env
+.env.*
