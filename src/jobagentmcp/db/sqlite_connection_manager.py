@@ -108,6 +108,30 @@ class SQLiteConnectionManager:
             self._log_db_exception(e, sql)
             raise
 
+    def delete_one(self, sql: str, params: tuple[Any, ...] = ()) -> int:
+        """Execute a DELETE and return number of rows affected."""
+        conn = self.get_connection()
+        try:
+            cur = conn.execute(sql, params)
+            conn.commit()
+            return cur.rowcount
+        except Exception as e:
+            conn.rollback()
+            self._log_db_exception(e, sql)
+            raise
+
+    def delete_all(self, sql: str, params: tuple[Any, ...] = ()) -> int:
+        """Execute a DELETE affecting multiple rows and return count."""
+        conn = self.get_connection()
+        try:
+            cur = conn.execute(sql, params)
+            conn.commit()
+            return cur.rowcount
+        except Exception as e:
+            conn.rollback()
+            self._log_db_exception(e, sql)
+            raise
+
     def execute(self, sql: str, params: tuple[Any, ...] = ()) -> None:
         """Execute a non-returning SQL statement such as UPDATE, DELETE, or DDL."""
         conn = self.get_connection()

@@ -2,6 +2,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from jobagentmcp.db.sqlite_connection_manager import SQLiteConnectionManager
+from jobagentmcp.util.helper import normalize
 
 
 class JobSQLiteRepository:
@@ -122,3 +123,25 @@ class JobSQLiteRepository:
         VALUES (?, ?)
         """
         return self.db.execute(sql, (crawl_id, job_id))
+
+    ####################################################################
+    #                   BLOCKS
+    ####################################################################
+    def create_block(self, company: str) -> int | None:
+        return self.db.insert_one(
+            "INSERT INTO blocks (company) VALUES (?)",
+            (normalize(company),),
+        )
+
+    def list_block(self) -> list[str]:
+        rows = self.db.select_all("SELECT company FROM blocks ORDER BY company ASC")
+        return [str(row["company"]) for row in rows]
+
+    def delete_block(self, company: str) -> int:
+        return self.db.delete_one(
+            "DELETE FROM blocks WHERE lower(trim(company)) = lower(trim(?))",
+            (company,),
+        )
+
+    def clear_block(self) -> int:
+        return self.db.delete_all("DELETE FROM blocks")
