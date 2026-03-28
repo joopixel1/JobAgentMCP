@@ -13,3 +13,10 @@ def non_empty(value: str, msg: str = "Value cannot be empty") -> str:
 
 def normalize(company_name: str | None) -> str:
     return (company_name or "").strip().lower()
+
+
+def blank_to_none(value: str | None) -> str | None:
+    if value is None:
+        return None
+    value = value.strip()
+    return value if value else None

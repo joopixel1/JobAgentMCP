@@ -5,7 +5,8 @@ from rich.console import Console
 
 from jobagentmcp.dependency import get_dependencies
 from jobagentmcp.service.jobspy import fetch_jobs_from_jobspy
-from jobagentmcp.util.helper import non_empty, non_null, normalize
+from jobagentmcp.util.helper import non_null, normalize
+from jobagentmcp.util.typer_helper import typer_non_empty
 
 app = typer.Typer(help="Fetch jobs from job boards")
 console = Console()
@@ -14,9 +15,9 @@ console = Console()
 @app.callback(invoke_without_command=True)
 def fetch(
     ctx: typer.Context,
-    role: Annotated[str, typer.Option("--role", help="Job title or keyword to search", callback=non_empty)] = "software engineer",
-    location: Annotated[str, typer.Option("--location", help="Job search location", callback=non_empty)] = "remote",
-    kind: Annotated[str | None, typer.Option("--kind", help="fulltime, parttime, internship, contract", callback=non_empty)] = None,
+    role: Annotated[str, typer.Option("--role", help="Job title or keyword to search", callback=typer_non_empty)] = "software engineer",
+    location: Annotated[str, typer.Option("--location", help="Job search location", callback=typer_non_empty)] = "remote",
+    kind: Annotated[str | None, typer.Option("--kind", help="fulltime, parttime, internship, contract")] = None,
     limit: Annotated[int, typer.Option("--limit", min=1, help="Number of jobs to request")] = 50,
     days: Annotated[int, typer.Option("--days", min=1, help="Only fetch jobs posted within the last N days")] = 1,
     retry: Annotated[int, typer.Option("--retry", min=0, help="Number of times to retry on transient errors")] = 2,

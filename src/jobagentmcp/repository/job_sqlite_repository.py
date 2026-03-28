@@ -2,7 +2,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from jobagentmcp.db.sqlite_connection_manager import SQLiteConnectionManager
-from jobagentmcp.util.helper import normalize
+from jobagentmcp.util.helper import blank_to_none, normalize
 
 
 class JobSQLiteRepository:
@@ -88,27 +88,27 @@ class JobSQLiteRepository:
         row = self.db.select_one(
             sql,
             (
-                job.get("title"),
-                job.get("company"),
-                job.get("company_url"),
-                job.get("company_industry"),
-                job.get("job_url"),
-                job.get("location"),
-                job.get("country"),
-                job.get("city"),
-                job.get("state"),
+                job.get("title"),  # required, keep as-is
+                job.get("company"),  # required
+                blank_to_none(job.get("company_url")),
+                blank_to_none(job.get("company_industry")),
+                job.get("job_url"),  # required
+                blank_to_none(job.get("location")),
+                blank_to_none(job.get("country")),
+                blank_to_none(job.get("city")),
+                blank_to_none(job.get("state")),
                 int(bool(job.get("is_remote"))),
-                job.get("description"),
-                job.get("job_type"),
-                job.get("job_level"),
-                job.get("job_function"),
-                job.get("interval"),
+                blank_to_none(job.get("description")),
+                job.get("job_type"),  # enum, leave as-is
+                blank_to_none(job.get("job_level")),
+                blank_to_none(job.get("job_function")),
+                job.get("interval"),  # enum
                 job.get("min_amount"),
                 job.get("max_amount"),
-                job.get("currency"),
-                job.get("salary_source"),
-                job.get("date_posted"),
-                job.get("emails"),
+                blank_to_none(job.get("currency")),
+                job.get("salary_source"),  # enum
+                blank_to_none(job.get("date_posted")),
+                blank_to_none(job.get("emails")),
             ),
         )
 

@@ -4,7 +4,7 @@ import typer
 from jobagentmcp.util import helper
 
 
-def non_empty(ctx: click.Context, param: click.Parameter, value: str) -> str:
+def typer_non_empty(ctx: click.Context, param: click.Parameter, value: str) -> str:
     try:
         helper.non_empty(value)
     except ValueError as err:

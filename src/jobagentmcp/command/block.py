@@ -4,7 +4,7 @@ import typer
 from rich.console import Console
 
 from jobagentmcp.dependency import get_dependencies
-from jobagentmcp.util.typer_helper import non_empty
+from jobagentmcp.util.typer_helper import typer_non_empty
 
 app = typer.Typer(help="Manage blocked companies")
 console = Console()
@@ -13,7 +13,7 @@ console = Console()
 @app.command("add")
 def add(
     ctx: typer.Context,
-    company: Annotated[str, typer.Argument(help="Company name to block", callback=non_empty)],
+    company: Annotated[str, typer.Argument(help="Company name to block", callback=typer_non_empty)],
 ) -> None:
     job_repo = get_dependencies(ctx).job_repo
 
